@@ -1,5 +1,13 @@
 # How to
 
+## How to run tests locally:
+
+After installing `lstosa` run `pytest --basetemp=test_osa` from the root directory of the repository (where `setup.py` is placed). You can control verbosity with `-v`, `-vv`, etc. If you want to execute a given test use `-k <test_name>` or only some tests from a given subfolder with `-m <path_to_subfolder>`.
+
+Tests should be self-contained, i.e., everything needed by the tests should be either within the `extra` subfolder or just produced by the test fixtures. Therefore, they should be able to run in any environment adequately set.
+
+
+
 ## How to resume a job that failed to be launched and holds in the queue waiting for a user action:
 
 The message in the queue output says: `launch failed requeued held`
