@@ -18,6 +18,20 @@ The message in the queue output says: `launch failed requeued held`
 ```
 This job can be resumed by doing: `scontrol release 323390_112`
 
+# OSA database
+
+## How to create an osa database.
+
+```
+sqlite3 /your/path/to/osa.db
+```
+Create the processing table:
+```
+CREATE TABLE IF NOT EXISTS processing                               
+            (telescope, date, prod_id, start, end, is_finished)
+```
+
+
 ## How to access processing information in the osa database.
 
 ```
