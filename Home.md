@@ -50,3 +50,33 @@ CREATE TABLE processing`
 sqlite> select * from processing;
 LST1|2022-06-05|v0.9|2022-06-09 19:58:03.124332|2022-06-09 21:10:10.637506|1
 ```
+
+### Access TCU database info:
+
+Example to list the source/wobble info available from all runs. Note that sometimes info is missing and accessing that information for some runs is not possible in this way.
+
+```python
+from pymongo import MongoClient
+
+
+tcu_server = "lst101-int"
+client = MongoClient(tcu_server)
+database = client['lst1_obs_summary']
+telescope_collection = database['telescope']
+telescope_summaries = telescope_collection.find({})
+
+
+for telescope_entry in telescope_summaries:
+    try:
+        data = telescope_entry["data"]
+        structure_runs = data["structure"]
+        camera_runs = data["camera"]
+        
+        for camera, structure in zip(camera_runs, structure_runs):
+            source_name = structure["target"]["name"]
+            # wobble = structure["target"]["wobble"]
+            run_number = camera["run_number"]
+            print(run_number, source_name) #, wobble)
+    except (KeyError, TypeError) as err:
+        print(f'Failed fetching observation info from entry: {err!r}')
+```
